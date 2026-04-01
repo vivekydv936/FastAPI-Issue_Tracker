@@ -96,7 +96,7 @@ def delete_issue(issue_id: str):
         if issue["id"] == issue_id:
             issues.pop(i)
             save_data(issues)
-            return
+            return None
 
     raise HTTPException(
         status_code=status.HTTP_404_NOT_FOUND,

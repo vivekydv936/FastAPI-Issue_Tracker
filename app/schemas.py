@@ -15,13 +15,13 @@ class IssueStatus(str,Enum):           # to define fixed set of values for statu
 
 class IssueCreate(BaseModel):         # to define the structure of data when creating an issue
     title: str = Field(min_length=3, max_length=100)
-    description: str = Field(min_length=8, max_length=200)
+    description: str = Field(min_length=5, max_length=200)
     priority: IssuePriority
     status: IssueStatus
 
 class updateIssue(BaseModel):         # to define the structure of data when updating an issue
     title: Optional[str] = Field(None, min_length=3, max_length=100)
-    description: Optional[str] = Field(None, min_length=8, max_length=200)
+    description: Optional[str] = Field(None, min_length=5, max_length=200)
     priority: Optional[IssuePriority]=None
     status: Optional[IssueStatus]=None
 
