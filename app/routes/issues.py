@@ -61,7 +61,7 @@ def create_issue(payload: IssueCreate):
 # to update an issue by id
 
 @router.put("/{issue_id}", response_model=issueOut)
-def update_issue(issue_id: str, payload: issueOut):
+def update_issue(issue_id: str, payload: updateIssue):
     """Update an existing issue by ID."""
     issues = load_data()
 
